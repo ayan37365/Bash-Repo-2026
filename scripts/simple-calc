@@ -2,7 +2,6 @@
 
 # A basic calculator script that takes two numbers and an operator.
 # Usage: simple-calc 5 + 10
-# Note: For multiplication, you might need to escape the asterisk (*), e.g., simple-calc 5 \* 10
 
 if [ $# -ne 3 ]; then
     echo "Usage: simple-calc <number> <operator> <number>"
@@ -20,10 +19,16 @@ case $OP in
     -)
         echo "$NUM1 - $NUM2 = $((NUM1 - NUM2))"
         ;;
-    
-    # TODO: Add missing cases for multiplication (\*) and division (/).
-    # Follow the same syntax as addition (+) and subtraction (-) above!
-    
+    \*)
+        echo "$NUM1 * $NUM2 = $((NUM1 * NUM2))"
+        ;;
+    /)
+        if [ "$NUM2" -eq 0 ]; then
+            echo "Error: Division by zero!"
+            exit 1
+        fi
+        echo "$NUM1 / $NUM2 = $((NUM1 / NUM2))"
+        ;;
     *)
         echo "Unknown operator: $OP"
         echo "Supported operators: +, -, *, /"
