@@ -2,12 +2,11 @@
 
 # Usage: weather-fetch [city_name]
 # E.g.: weather-fetch London
-#
-# TODO: Accept a city name as a parameter ($1). If no city is provided, fetch
-# the default weather for the current IP. Add your logic to set `CITY=$1` if
-# `$1` is not empty, otherwise leave it blank.
 
-CITY=""
+# Set CITY to argument if provided, otherwise empty
+CITY="${1:-}"
 
-# Fetching from wttr.in
+echo "Fetching weather..."
+
+# Fetch weather from wttr.in
 curl -s "wttr.in/${CITY}?0"
